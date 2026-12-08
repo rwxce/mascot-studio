@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Secret Letter's raised hands no longer glitch. A raised corner is now a rounded finger that is
+  part of the lid's outline, instead of a paper hook drawn over the letter with a mask: no step
+  where the side edge meets it, no cut top edge, no loose fold line, in every style and form. The
+  `under` masks on the pocket and the lid are gone.
+- Secret Letter's `thumbs-up`: the thumb leans toward the envelope, so it reads as a thumb.
+
 ## 1.4.0
 
 - Secret Letter has no arms, as in the original drawing. The puzzle tabs are part of the
