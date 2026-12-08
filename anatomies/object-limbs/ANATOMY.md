@@ -6,7 +6,7 @@ Any `mascot.json` with `"anatomy": "object-limbs"` uses it.
 
 ## Limbs and the body
 
-No arms. The tabs are part of the pocket's outline (one closed path with the side edges), so there is no joint and nothing of them can show behind the body; they never turn or slide. Raising an arm channel (`armX.rot` below 0, `lift = -armX.rot / 95`) flattens that tab into the side edge (from `lift` 0.3, at most a whole tab per 120 ms) and curls that side's top corner up into a thin paper hook (`curlR`, `curlL`) that grows from where the tab was, at most a whole hook per 140 ms so a fast raise does not pop. Past `lift` 1 the extra rocks the hook outwards from its root (where the tab was), up to 8° (wave's swing). Below `lift` 0.3 (`heart`) and above 0 (`shy`, `sleepy`) nothing changes. The hook is the lifted corner of paper: opaque, drawn in front of the pocket and the lid, which are masked by its silhouette (`curlFR`, `curlFL`) so nothing of the letter shows under it, even in a translucent style. Its ball curls over the corner, its tip hangs down in front of the lid and folds back to the side edge; with an outline it is a single line as thick as the visible edge, as in the original drawing.
+No arms. The tabs are part of the pocket's outline (one closed path with the side edges), so there is no joint and nothing of them can show behind the body; they never turn or slide. Raising an arm channel (`armX.rot` below 0, `lift = -armX.rot / 95`) flattens that tab into the side edge (from `lift` 0.3, gone by 0.55, at most a whole tab per 120 ms) and raises that side's top corner into a rounded finger, at most a whole finger per 140 ms so a fast raise does not pop. The finger is part of the front lid's outline (one closed path, like the tabs and the pocket), so the side edge runs up into it with no joint, no mask and no seam, in every style and form; its outer side continues the side edge, its inner side meets the top edge. Past `lift` 1 the extra rocks the finger outwards from the middle of its base, up to 8° (wave's swing). Below `lift` 0.3 (`heart`) and above 0 (`shy`, `sleepy`) nothing changes. While the lid opens (`reveal`) the fingers fold away with it.
 
 ## Body parameters (`body`)
 
@@ -60,7 +60,7 @@ The anatomy uses a style's `form` (`kit/form.ts`); without one it draws exactly 
   its size. `body` and `feet` are ignored (no torso, no legs).
 - **Arms.** Always the authored puzzle tabs, in every form: `hands`, `limbs`, `limbLength`,
   `limbThickness` and `taper` are ignored. The tabs only shrink with a smaller envelope; a raised
-  `armX.rot` flattens them and curls the corner instead (see above), and `armX.thumb` grows a
+  `armX.rot` flattens them and raises the corner into a finger instead (see above), and `armX.thumb` grows a
   thumb from the knob.
 - **Secret.** It is clipped at the V of the mouth, so it never shows through the bottom notch or
   under the pocket; its travel follows the envelope, so it comes out whole in every form.
