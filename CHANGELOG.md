@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.4.1
+
 - Secret Letter's raised hands no longer glitch. A raised corner is now a rounded finger that is
   part of the lid's outline, instead of a paper hook drawn over the letter with a mask: no step
   where the side edge meets it, no cut top edge, no loose fold line, in every style and form. The
