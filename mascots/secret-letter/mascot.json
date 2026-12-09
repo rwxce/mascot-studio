@@ -3,6 +3,7 @@
   "name": "secret-letter",
   "title": "Secret Letter",
   "description": "An envelope that is also a puzzle piece: its tabs are arms, and the flap opens to show a small secret inside.",
+  "hidden": true,
   "anatomy": "object-limbs",
   "style": "ink",
   "palette": {

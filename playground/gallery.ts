@@ -8,7 +8,9 @@ import { styleById, styles } from '../styles/index';
 
 const app = document.getElementById('app')!;
 const params = new URLSearchParams(location.search);
-let current = specs.find((s) => s.name === params.get('mascot')) ?? specs[0];
+// Hidden mascots get no button but still open by URL (?mascot=<name>).
+const shown = specs.filter((s) => !s.hidden);
+let current = specs.find((s) => s.name === params.get('mascot')) ?? shown[0];
 const clock = createClock();
 let live: Mascot[] = [];
 
@@ -22,7 +24,7 @@ const famName = (s: string) => gt.fams?.[s] ?? s;
 app.innerHTML = `
 <div class="top"><div class="in">
   <h1>${T.title}</h1>
-  <div class="seg" role="group" aria-label="${T.mascot}">${specs.map((s) => `<button data-m="${s.name}">${s.title}</button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="${T.mascot}">${shown.map((s) => `<button data-m="${s.name}">${s.title}</button>`).join('')}</div>
   <div class="meta">
     <label><input type="checkbox" id="rm"> ${T.reducedMotion}</label>
     <span>${T.styles.replace('{n}', String(styles.length))}</span>

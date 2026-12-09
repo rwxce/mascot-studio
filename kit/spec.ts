@@ -14,6 +14,8 @@ export interface MascotSpec {
   title: string;
   /** One line: who it is and how it moves. */
   description?: string;
+  /** Left out of the gallery and playground pickers; still built, checked and reachable by URL (?mascot=, ?only=). */
+  hidden?: boolean;
   anatomy: string;
   /** Style id (styles/<id>); defaults to the anatomy's. */
   style?: string;
