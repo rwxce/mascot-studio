@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.5.0
+
+- `mascot.json` takes `hidden: true`: the mascot gets no button in the gallery or the playground,
+  but its code stays and it still opens by URL (`?mascot=`, `?only=`) and runs in `pnpm check`.
+  Secret Letter is hidden for now.
+
 ## 1.4.1
 
 - Secret Letter's raised hands no longer glitch. A raised corner is now a rounded finger that is

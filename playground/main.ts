@@ -18,7 +18,7 @@ const grid = document.getElementById('grid')!;
 const mascots: Record<string, Mascot> = {};
 
 for (const [id, entry] of Object.entries(registry)) {
-  if (only && id !== only) continue;
+  if (only ? id !== only : specs.find((s) => s.name === id)?.hidden) continue;
   const m = entry.make();
   mascots[id] = m;
   const card = document.createElement('section');
