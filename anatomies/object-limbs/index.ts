@@ -2,8 +2,8 @@
 // and a secret inside that rises out of its mouth. Parametric: width, height, the bottom notch,
 // the cross lines and the inner secret (and its size) are body parameters in mascot.json.
 // No arms: the tabs are part of the envelope's outline and never move. A raised "arm" channel
-// (wave, hop…) flattens its tab into the side edge and curls that side's top corner up into a thin
-// paper hook, growing from where the tab was.
+// (wave, hop…) flattens its tab into the side edge and raises that side's top corner into a
+// rounded finger, part of the lid's outline.
 import type { Anatomy, Built } from '../../kit/character.js';
 import { browSet, eyeModel, faceInks, mouthSet, type BrowSet, type EyeSet, type MouthSet } from '../../kit/faces/index.js';
 import { markParts, renderMarks } from '../../kit/faces/marks.js';
@@ -23,7 +23,7 @@ const r = (n: number) => Math.round(n * 100) / 100;
 // middle of the side, walked top to bottom. The knob grows out of the edge through a narrow neck,
 // with no straight wrist. Same commands with a thumb, so it morphs (thumbs-up).
 const TAB_REST = parse('M0 -7C4 -7 1 -16 12 -16C14 -16 18 -16 20 -16C27 -16 32 -9 32 0C32 9 26 16 16 16C5 16 4 7 0 7');
-const TAB_THUMB = parse('M0 -7C4 -7 1 -16 12 -16C10 -40 22 -40 20 -16C27 -16 32 -9 32 0C32 9 26 16 16 16C5 16 4 7 0 7');
+const TAB_THUMB = parse('M0 -7C4 -7 1 -16 12 -16C9 -36 16 -40 20 -16C27 -16 32 -9 32 0C32 9 26 16 16 16C5 16 4 7 0 7');
 /** Half the tab's neck, where it leaves the edge. */
 const TAB_NECK = 7;
 
@@ -58,99 +58,36 @@ const EYE = ellipse(6, 9);
 const EYE_SHUT = ellipse(6.5, 1.3);
 const EYE_HAPPY = parse('M0 -5C4.5 -5 7.5 -1 7.5 3C6 3 4 -1.5 0 -1.5C-4 -1.5 -6 3 -7.5 3C-7.5 -1 -4.5 -5 0 -5Z');
 const INNER = 'M-16 -12L-5 -12C-8 -26 8 -26 5 -12L16 -12L16 2L22 2C28 2 28 12 22 12L16 12L16 16L-16 16L-16 12L-22 12C-28 12 -28 2 -22 2L-16 2Z';
-// The corner curl: a thin paper strip that grows out of the side edge where the tab was, rises
-// past the top corner and curls inward over the envelope, like the corner of the letter lifting.
-// Local to the middle of the right side (the tab's root, its pivot), x outwards; `drop` is how
-// far below the top corner the tab sits.
-const CURL_N = 18;
-interface Curl { pts: P[]; len: number }
-function makeCurl(drop: number): Curl {
-  const pts: P[] = [];
-  const R = 13, cx = -6, cy = -13, TIP = 12;
-  // out of the side where the tab was, slanting up and out past the corner
-  for (let i = 0; i <= 10; i++) pts.push([1 + (cx + R - 1) * (i / 10), drop + (cy - drop) * (i / 10)]);
-  // the hook: over the top and down inward (half a turn)…
-  for (let i = 1; i <= 20; i++) {
-    const a = (i / 20) * Math.PI;
-    pts.push([cx + R * Math.cos(a), cy - R * Math.sin(a)]);
-  }
-  // …and its tip hangs down in front of the letter, past the top edge onto the lid
-  for (let i = 1; i <= 6; i++) pts.push([cx - R + 1.5 * (i / 6), cy + (TIP - cy) * (i / 6)]);
-  // relative to the root, which is the curl's pivot (it rocks from where the tab was)
-  for (const q of pts) q[1] -= drop;
-  let len = 0;
-  for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-  return { pts, len };
-}
-/** The point at arc length s along the curl's centreline, and its direction. */
-function curlAt(c: Curl, s: number): [P, P] {
-  let acc = 0;
-  for (let i = 1; i < c.pts.length; i++) {
-    const a = c.pts[i - 1], b = c.pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (acc + l >= s || i === c.pts.length - 1) {
-      const t = Math.min(1, Math.max(0, (s - acc) / (l || 1)));
-      return [[a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], [(b[0] - a[0]) / (l || 1), (b[1] - a[1]) / (l || 1)]];
-    }
-    acc += l;
-  }
-  return [c.pts[0], [0, -1]];
-}
-/**
- * The curl unrolled to u (0 = only its root, hidden under the corner; 1 = the whole hook), as a
- * closed ribbon `w` wide that narrows to the tip. Same commands for every u, so it can boil.
- */
-function curlPath(c: Curl, u: number, w: number, scale: number, side: 1 | -1): Seg[] {
-  const len = c.len * Math.max(0.04, Math.min(1, u));
-  const L: P[] = [], Rt: P[] = [];
-  for (let i = 0; i <= CURL_N; i++) {
-    const [p, d] = curlAt(c, (len * i) / CURL_N);
-    const hw2 = (w / 2) * (1 - 0.35 * (i / CURL_N));
-    L.push([(p[0] - d[1] * hw2) * scale * side, (p[1] + d[0] * hw2) * scale]);
-    Rt.push([(p[0] + d[1] * hw2) * scale * side, (p[1] - d[0] * hw2) * scale]);
-  }
-  const ring = [...L, ...Rt.reverse()];
-  const segs: Seg[] = [['M', r(ring[0][0]), r(ring[0][1])]];
-  for (let i = 1; i < ring.length; i++) {
-    const a = ring[i - 1], b = ring[i];
-    segs.push(['Q', r(a[0]), r(a[1]), r((a[0] + b[0]) / 2), r((a[1] + b[1]) / 2)]);
-  }
-  segs.push(['L', r(ring[ring.length - 1][0]), r(ring[ring.length - 1][1])], ['Z']);
-  return segs;
-}
-/** The curl as one open line along its centreline (styles with an outline: like the drawing). */
-/**
- * The curl as one open line along its centreline (styles with an outline: like the drawing),
- * ending in the fold back to the side edge once its tip has come over the letter. With `fill`,
- * the same outline closed down the side edge to the root: the lifted corner of paper, opaque, so
- * nothing of the letter shows inside the hook.
- */
-function curlLine(c: Curl, u: number, scale: number, side: 1 | -1, fill = false): Seg[] {
-  const len = c.len * Math.max(0.04, Math.min(1, u));
-  const pts: P[] = [];
-  for (let i = 0; i <= CURL_N; i++) {
-    const [p] = curlAt(c, (len * i) / CURL_N);
-    pts.push([p[0] * scale * side, p[1] * scale]);
-  }
-  const segs: Seg[] = [['M', r(pts[0][0]), r(pts[0][1])]];
-  for (let i = 1; i < pts.length; i++) {
-    const a = pts[i - 1], b = pts[i];
-    segs.push(['Q', r(a[0]), r(a[1]), r((a[0] + b[0]) / 2), r((a[1] + b[1]) / 2)]);
-  }
-  const end = pts[pts.length - 1];
-  segs.push(['L', r(end[0]), r(end[1])]);
-  // the fold: from the tip straight back to the edge, only once the tip is over the letter
-  const over = end[0] * side < 0;
-  segs.push(['L', over ? 0 : r(end[0]), r(end[1])]);
-  if (fill) segs.push(['L', r(pts[0][0]), r(pts[0][1])], ['Z']);
-  return segs;
-}
-/** Width of the curl as a filled strip, in styles without an outline. */
-const CURL_W = 5;
-/** Paper takes a moment to curl: the hook unrolls at most this fast (whole hook per ms). */
-const CURL_RATE = 1 / 140;
+// A raised arm: the lid's top corner rises into a rounded finger, part of the lid's own outline
+// (so it shares the envelope's edge: no joint, no seam). Local to the corner, x outwards from the
+// side edge, y up from the top edge (negative). Always the same commands, so it can be set every
+// frame and boil.
+/** Width of the finger and its height when fully raised, at tab scale 1. */
+const FINGER_W = 24, FINGER_H = 30;
+/** Paper takes a moment to lift: the finger grows at most this fast (whole finger per ms). */
+const RAISE_RATE = 1 / 140;
 /** The tab flattens at most this fast (whole tab per ms), so a fast raise does not pop. */
 const FLAT_RATE = 1 / 120;
-const curlState = new WeakMap<object, { t: number; R: number; L: number; fR: number; fL: number }>();
+const raiseState = new WeakMap<object, { t: number; R: number; L: number; fR: number; fL: number }>();
+interface Finger { inner: P; innerTop: P; c1: P; c2: P; mid: P; c3: P; c4: P; outerTop: P; lean: P }
+/** The finger raised to u (0 = flat into the top edge, 1 = fully up), rocked outwards by rock°. */
+export function finger(u: number, rock: number, ts: number): Finger {
+  const fw = FINGER_W * ts, h = FINGER_H * ts * u;
+  const rx = fw / 2, ry = Math.min(rx, h), cx = -rx;
+  const a = (rock * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
+  // the finger rocks from the middle of its base; its base stays on the top edge
+  const rot = (x: number, y: number): P => [cx + (x - cx) * ca - y * sa, (x - cx) * sa + y * ca];
+  const yt = -h + ry;
+  const innerTop = rot(-fw, yt), outerTop = rot(0, yt);
+  // toward which the rounded outer corner of a form turns: along the top edge at rest, up the finger raised
+  const e = Math.min(1, h / rx);
+  return {
+    inner: [-fw, 0], innerTop,
+    c1: rot(-fw, yt - K * ry), c2: rot(cx - K * rx, -h), mid: rot(cx, -h),
+    c3: rot(cx + K * rx, -h), c4: rot(0, yt - K * ry), outerTop,
+    lean: [lerp(-fw, outerTop[0], e), lerp(0, outerTop[1], e)],
+  };
+}
 
 /** How far the secret reaches above (its knob) and below its origin, at size 1. */
 const INNER_UP = 23, INNER_DOWN = 16;
@@ -246,7 +183,7 @@ interface Geo {
   /** Corner radius of the envelope (0 = sharp, as authored). */
   rc: number;
   vbW: number; rootX: number; rootY: number; vbTop: number;
-  /** Scale of the tabs and the corner curl (they only shrink with a smaller envelope). */
+  /** Scale of the tabs and the fingers (they only shrink with a smaller envelope). */
   ts: number;
   /** Scale of the face features (the envelope is all head). */
   F: number;
@@ -319,8 +256,21 @@ function pocketPath(G: Geo, notchD: string, tabR: string, tabL: string): string 
   const TL: P = [-hw, top], V: P = [0, vy], TR: P = [hw, top], BR: P = [hw, bot], BL: P = [-hw, bot];
   return `M${pt([-hw, G.midY + TAB_NECK * G.ts])}${tabL}${corner(BL, TL, V, rc)}${corner(TL, V, TR, 0)}${corner(V, TR, BR, rc)}${tabR}${corner(TR, BR, BL, rc)}${notchD}${corner(BR, BL, TL, rc)}Z`;
 }
-/** Per mascot instance: the pocket for a pose of the tabs, and the corner curl. */
-const pockets = new WeakMap<Painter, { at: (thR: number, flR: number, thL: number, flL: number) => Seg[]; curl: Curl }>();
+/**
+ * The front lid (a flap from its top edge at y 0 down to its tip), its top corners rounded by
+ * G.rc, each corner rising into a finger. Always the same commands for one geometry.
+ */
+export function lidPath(G: Pick<Geo, 'hw' | 'flapH' | 'rc'>, fR: Finger, fL: Finger): string {
+  const { hw, flapH, rc } = G;
+  const R = (q: P): P => [hw + q[0], q[1]], L = (q: P): P => [-hw - q[0], q[1]];
+  const TR: P = [hw, 0], TL: P = [-hw, 0], tip: P = [0, flapH];
+  const c = (a: P, b: P, d: P) => `C${pt(a)} ${pt(b)} ${pt(d)}`;
+  return `M0 0L${pt(R(fR.inner))}L${pt(R(fR.innerTop))}${c(R(fR.c1), R(fR.c2), R(fR.mid))}${c(R(fR.c3), R(fR.c4), R(fR.outerTop))}`
+    + `${corner(R(fR.lean), TR, tip, rc)}${corner(TR, tip, TL, 0)}${corner(tip, TL, L(fL.lean), rc)}`
+    + `L${pt(L(fL.outerTop))}${c(L(fL.c4), L(fL.c3), L(fL.mid))}${c(L(fL.c2), L(fL.c1), L(fL.innerTop))}L${pt(L(fL.inner))}Z`;
+}
+/** Per mascot instance: the pocket for a pose of the tabs, and the lid for a pose of the fingers. */
+const pockets = new WeakMap<Painter, { at: (thR: number, flR: number, thL: number, flL: number) => Seg[]; lid: (uR: number, rR: number, uL: number, rL: number) => Seg[] }>();
 
 function build(spec: MascotSpec, paint: Painter, form: Form = DEFAULT_FORM): Built {
   const b = spec.body ?? {};
@@ -331,9 +281,11 @@ function build(spec: MascotSpec, paint: Painter, form: Form = DEFAULT_FORM): Bui
   const notchD = notch > 0 ? `L${r(notch)} ${bot}C${r(notch)} ${r(bot - notch * 1.35)} ${r(-notch)} ${r(bot - notch * 1.35)} ${r(-notch)} ${bot}` : '';
   const pocketAt = (thR: number, flR: number, thL: number, flL: number) =>
     parse(pocketPath(G, notchD, tabEdge(thR, flR, G.ts, hw, midY, 1), tabEdge(thL, flL, G.ts, -hw, midY, -1)));
-  pockets.set(paint, { at: pocketAt, curl: makeCurl((midY - top) / G.ts) });
+  const lidAt = (uR: number, rR: number, uL: number, rL: number) => parse(lidPath(G, finger(uR, rR, G.ts), finger(uL, rL, G.ts)));
+  pockets.set(paint, { at: pocketAt, lid: lidAt });
   const pocket = toD(pocketAt(0, 0, 0, 0));
   const flap = G.custom ? tri(G, 0) : `M${-hw} 0L${hw} 0L0 ${r(flapH)}Z`;
+  const lidFront = toD(lidAt(0, 0, 0, 0));
   const back = G.custom ? tri(G, top) : `M${-hw} ${top}L${hw} ${top}L0 ${r(vy)}Z`;
   const cx = hw * 0.35, cy = top + flapH * (1 - cx / hw);
   const root = (children: Part[]): Part => ({ id: 'root', at: [rootX, rootY], children });
@@ -373,26 +325,6 @@ function build(spec: MascotSpec, paint: Painter, form: Form = DEFAULT_FORM): Bui
     }, paint);
     instances.set(paint, { geo: G, eyes, brows, mouth, marks: form.marks });
   }
-
-  // The corner curl is drawn in front of the pocket and the lid, so its hook (the ball) curls
-  // over the corner instead of hiding behind it, as in the original drawing.
-  const curl = (side: 'L' | 'R'): Part => ({
-    id: `curl${side}`, at: [side === 'L' ? -hw : hw, midY], opacity: 0,
-    // the lifted corner is opaque paper (it hides the corner of the letter under it); with an
-    // outline its edge is one line as thick as the visible edge, without one a strip of the body
-    shapes: [
-      det({ pathRef: `curlF${side}`, fill: paint.fill('body') }),
-      ink
-        ? det({ pathRef: `curl${side}`, stroke: ink.color, width: r(Math.max(lw, ink.width * 0.5)) })
-        : { pathRef: `curl${side}`, fill: paint.fill('body') },
-    ],
-  });
-
-  // The lifted corners' silhouette (same ids and refs as the curls, so it moves with them): the
-  // pocket and the lid are masked by it, so the letter never shows under a raised corner.
-  const lifted: Part[] = (['L', 'R'] as const).map((sd) => ({
-    id: `curl${sd}`, at: [sd === 'L' ? -hw : hw, midY], shapes: [{ pathRef: `curlF${sd}` }],
-  }));
 
   // The secret rises out of the mouth: hidden with its knob just under the V of the pocket,
   // fully out with its base on the top edge. A clip at the V keeps it from showing anywhere
@@ -445,8 +377,6 @@ function build(spec: MascotSpec, paint: Painter, form: Form = DEFAULT_FORM): Bui
         root: root([
           {
             data: { body: '' },
-            // under a lifted corner nothing of the letter shows, in a translucent style too
-            under: lifted,
             shapes: [
               // the tabs are part of this outline: no joint, nothing behind
               { pathRef: 'pocket', d: pocket, fill: paint.fill('body') },
@@ -463,8 +393,8 @@ function build(spec: MascotSpec, paint: Painter, form: Form = DEFAULT_FORM): Bui
       {
         outline: ink,
         root: root([{
-          id: 'lidF', at: [0, top], under: lifted, shapes: [
-            { d: flap, fill: paint.fill('body') },
+          id: 'lidF', at: [0, top], shapes: [
+            { pathRef: 'lid', d: lidFront, fill: paint.fill('body') },
             // without an outline the lid's edges would vanish into the pocket: draw them
             ...(ink ? [] : [det({
               d: G.custom
@@ -477,7 +407,6 @@ function build(spec: MascotSpec, paint: Painter, form: Form = DEFAULT_FORM): Bui
         }]),
       },
       ...(marks.face.length ? [{ outline: null, root: root(marks.face) }] : []),
-      { outline: ink, root: root([curl('L'), curl('R')]) },
     ],
   };
 }
@@ -516,37 +445,31 @@ export const objectLimbs: Anatomy = {
     rig.attr('shadow', 'opacity', 1 + y * 0.012);
 
     // No arms. The tabs never move: raising an "arm" channel flattens that tab into the side edge
-    // and curls the top corner up into a paper hook that grows from where the tab was. A small
-    // raise (heart, below about 0.3) or a lowered one (shy, sleepy) changes nothing.
-    const tr = p['armR.rot'], tl = p['armL.rot'];
-    const ts = G ? G.ts : 1;
-    const lined = !!paint.outline(1);
+    // and raises the lid's top corner into a finger, part of the lid's outline. A small raise
+    // (heart, below about 0.3) or a lowered one (shy, sleepy) changes nothing.
     const pk = pockets.get(paint);
-    let st = curlState.get(rig);
-    if (!st) curlState.set(rig, (st = { t, R: 0, L: 0, fR: 0, fL: 0 }));
+    let st = raiseState.get(rig);
+    if (!st) raiseState.set(rig, (st = { t, R: 0, L: 0, fR: 0, fL: 0 }));
     const dt = t - st.t;
     st.t = t;
     // a jump in time (a reset, a seek) snaps; otherwise follow at most at `rate`
     const follow = (prev: number, target: number, rate: number) =>
       dt <= 0 || dt > 250 ? target : prev + Math.max(-dt * rate, Math.min(dt * rate, target - prev));
-    const side = (id: 'R' | 'L', rot: number, sign: 1 | -1) => {
+    const raise = (id: 'R' | 'L', rot: number): [number, number] => {
       const lift = clamp01(-rot / 95);
       const fk = id === 'R' ? 'fR' : 'fL';
-      st[fk] = follow(st[fk], smooth(clamp01((lift - 0.3) / 0.4)), FLAT_RATE);
-      const roll = (st[id] = follow(st[id], smooth(clamp01((lift - 0.3) / 0.55)), CURL_RATE));
-      // past fully up, the extra (wave's swing) rocks the hook outwards from its root
-      rig.set(`curl${id}`, { rot: sign * Math.min(8, Math.max(0, -rot - 95) * 0.4) });
-      rig.opacity(`curl${id}`, roll > 0.01 ? 1 : 0);
-      if (pk) {
-        // hidden, the corner's silhouette is moved out of the way so it masks nothing
-        rig.path(`curlF${id}`, roll > 0.01 ? curlLine(pk.curl, roll, ts, sign, true) : mapPoints(curlLine(pk.curl, 0, ts, sign, true), () => [9999, 9999]));
-        rig.path(`curl${id}`, lined ? curlLine(pk.curl, roll, ts, sign) : curlPath(pk.curl, roll, CURL_W, ts, sign));
-      }
+      st[fk] = follow(st[fk], smooth(clamp01((lift - 0.3) / 0.25)), FLAT_RATE);
+      st[id] = follow(st[id], smooth(clamp01((lift - 0.3) / 0.55)), RAISE_RATE);
+      // past fully up, the extra (wave's swing) rocks the finger outwards
+      return [st[id], Math.min(8, Math.max(0, -rot - 95) * 0.4)];
     };
-    side('R', tr, 1);
-    side('L', tl, -1);
+    const [uR, rR] = raise('R', p['armR.rot']);
+    const [uL, rL] = raise('L', p['armL.rot']);
     // armX.long is kept as a channel so older actions stay valid; it has no effect.
-    if (pk) rig.path('pocket', pk.at(p['armR.thumb'], st.fR, p['armL.thumb'], st.fL));
+    if (pk) {
+      rig.path('pocket', pk.at(p['armR.thumb'], st.fR, p['armL.thumb'], st.fL));
+      rig.path('lid', pk.lid(uR, rR, uL, rL));
+    }
 
     rig.set('lidF', { sy: Math.max(p.lid, 0.001) });
     rig.set('lidB', { sy: Math.min(p.lid, -0.001) });
