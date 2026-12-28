@@ -2,9 +2,9 @@
 // keys below and, for the style descriptions, the exact English `look` of each style.
 // Style names, mascot names, action ids and the technical axes (line, fill…) stay in English.
 export const gallery = {
-  en: { title: 'mascot-studio · styles', pageTitle: 'mascot-studio — styles', description: 'Original SVG mascots in {n} styles, alive in your browser.', mascot: 'Mascot', reducedMotion: 'Reduced motion', styles: '{n} styles', close: 'Close', hint: 'Hover the mascot to say hi, click it to surprise it. Move the pointer: it follows you.' },
-  es: { title: 'mascot-studio · estilos', pageTitle: 'mascot-studio — estilos', description: 'Mascotas SVG originales en {n} estilos, vivas en tu navegador.', mascot: 'Mascota', reducedMotion: 'Movimiento reducido', styles: '{n} estilos', close: 'Cerrar', hint: 'Pasa por encima de la mascota para saludarla, haz clic para sorprenderla. Mueve el puntero: te sigue.' },
-  ca: { title: 'mascot-studio · estils', pageTitle: 'mascot-studio — estils', description: 'Mascotes SVG originals en {n} estils, vives al teu navegador.', mascot: 'Mascota', reducedMotion: 'Moviment reduït', styles: '{n} estils', close: 'Tancar', hint: 'Passa-hi per sobre per saludar la mascota, fes clic per sorprendre-la. Mou el punter: et segueix.' },
+  en: { title: 'Mascot Studio · styles', pageTitle: 'Mascot Studio — styles', description: 'Original SVG mascots in {n} styles, alive in your browser.', mascot: 'Mascot', reducedMotion: 'Reduced motion', styles: '{n} styles', close: 'Close', hint: 'Hover the mascot to say hi, click it to surprise it. Move the pointer: it follows you.' },
+  es: { title: 'Mascot Studio · estilos', pageTitle: 'Mascot Studio — estilos', description: 'Mascotas SVG originales en {n} estilos, vivas en tu navegador.', mascot: 'Mascota', reducedMotion: 'Movimiento reducido', styles: '{n} estilos', close: 'Cerrar', hint: 'Pasa por encima de la mascota para saludarla, haz clic para sorprenderla. Mueve el puntero: te sigue.' },
+  ca: { title: 'Mascot Studio · estils', pageTitle: 'Mascot Studio — estils', description: 'Mascotes SVG originals en {n} estils, vives al teu navegador.', mascot: 'Mascota', reducedMotion: 'Moviment reduït', styles: '{n} estils', close: 'Tancar', hint: 'Passa-hi per sobre per saludar la mascota, fes clic per sorprendre-la. Mou el punter: et segueix.' },
 };
 export const looks = {
   es: {
