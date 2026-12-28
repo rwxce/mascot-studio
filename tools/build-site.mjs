@@ -87,7 +87,7 @@ for (const loc of LOCALES) {
         ...LOCALES.map((l) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${path(l)}">`),
         `<link rel="alternate" hreflang="x-default" href="${ORIGIN}/">`,
         '<meta property="og:type" content="website">',
-        `<meta property="og:title" content="mascot-studio">`,
+        `<meta property="og:title" content="Mascot Studio">`,
         `<meta property="og:description" content="${ui[loc].og}">`,
         `<meta property="og:image" content="${ORIGIN}/og/${loc}.png">`,
         '<meta name="twitter:card" content="summary_large_image">',
