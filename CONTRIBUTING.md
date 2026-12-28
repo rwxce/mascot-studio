@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. mascot-studio is a small kit for bringing SVG mascots to life (`kit/`), a set of
+Thanks for helping. Mascot Studio is a small kit for bringing SVG mascots to life (`kit/`), a set of
 anatomies and styles, and the mascots built with them. The most useful contributions show the
 problem they fix: a seam at a joint, a pose that stops dead, a frame that drops.
 

@@ -17,7 +17,7 @@ let live: Mascot[] = [];
 // Translations injected by tools/build-gallery.mjs (window.__GT); without it the page is English.
 type GT = { ui?: Record<string, string>; looks?: Record<string, string>; fams?: Record<string, string> };
 const gt: GT = (window as unknown as { __GT?: GT }).__GT ?? {};
-const T = { title: 'mascot-studio · styles', mascot: 'Mascot', reducedMotion: 'Reduced motion', styles: '{n} styles', close: 'Close', hint: 'Hover the mascot to say hi, click it to surprise it. Move the pointer: it follows you.', ...gt.ui };
+const T = { title: 'Mascot Studio · styles', mascot: 'Mascot', reducedMotion: 'Reduced motion', styles: '{n} styles', close: 'Close', hint: 'Hover the mascot to say hi, click it to surprise it. Move the pointer: it follows you.', ...gt.ui };
 const look = (s: string) => gt.looks?.[s] ?? s;
 const famName = (s: string) => gt.fams?.[s] ?? s;
 

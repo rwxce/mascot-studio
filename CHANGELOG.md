@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The website, the gallery, the sharing images and the README write the name as Mascot Studio. The
+  repository, the package, the links and the install commands are still `mascot-studio`.
+
 ## 1.5.0
 
 - `mascot.json` takes `hidden: true`: the mascot gets no button in the gallery or the playground,

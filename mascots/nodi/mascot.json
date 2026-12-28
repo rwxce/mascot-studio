@@ -2,7 +2,7 @@
   "$schema": "../../schema/mascot.schema.json",
   "name": "nodi",
   "title": "Nodi",
-  "description": "The mascot-studio mascot: a vector anchor point whose Bézier handles are its arms. It sketches curves in the air, morphs into a star or a heart, and snaps to the grid.",
+  "description": "The Mascot Studio mascot: a vector anchor point whose Bézier handles are its arms. It sketches curves in the air, morphs into a star or a heart, and snaps to the grid.",
   "anatomy": "anchor",
   "style": "soft-gradient",
   "palette": {

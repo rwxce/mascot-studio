@@ -2,7 +2,7 @@
 // Code, file names, product names and action ids stay as they are on purpose.
 export const LOCALES = ['en', 'es', 'ca'];
 const same = [
-  'mascot-studio', 'GitHub', 'KB', '60 fps', 'Nodi', 'Robot', 'Fox', 'Ghost', 'Main', 'Mobile',
+  'Mascot Studio', 'GitHub', 'KB', '60 fps', 'Nodi', 'Robot', 'Fox', 'Ghost', 'Main', 'Mobile',
   'anchor', 'biped', 'quadruped', 'floater',
   '01 · anatomies/', '02 · kit/rig.ts', '03 · kit/motion.ts', '04 · kit/spring.ts', '05 · kit/morph.ts', '06 · kit/director.ts',
   'mascots/my-mascot/mascot.json',
@@ -13,7 +13,7 @@ const same = [
 ];
 
 export const es = {
-  'mascot-studio — original SVG mascots that feel alive': 'mascot-studio — mascotas SVG originales que cobran vida',
+  'Mascot Studio — original SVG mascots that feel alive': 'Mascot Studio — mascotas SVG originales que cobran vida',
   'Original SVG mascots in 50 styles: real rigs, clean lines, 60 fps motion, zero dependencies.': 'Mascotas SVG originales en 50 estilos: rigs reales, líneas limpias, movimiento a 60 fps y cero dependencias.',
   'Behaviour': 'Comportamiento', 'Gallery': 'Galería', '50 styles': '50 estilos', 'How it works': 'Cómo funciona', 'Make your own': 'Crea la tuya',
   'View on GitHub': 'Ver en GitHub', 'Open source · MIT · zero dependencies': 'Código abierto · MIT · cero dependencias',
@@ -49,7 +49,7 @@ export const es = {
   'The playground shows every mascot with a button per action. Open the': 'El playground muestra cada mascota con un botón por acción. Abre la',
   'live gallery': 'galería en vivo', 'to watch every mascot in all 50 styles, or export reels as MP4, WebP and GIF.': 'para ver cada mascota en los 50 estilos, o exporta reels en MP4, WebP y GIF.',
   'Star on GitHub': 'Dale una estrella en GitHub', 'Contribute': 'Contribuye',
-  'mascot-studio · MIT license · motion engine derived from rossark-motion-skill': 'mascot-studio · licencia MIT · motor de movimiento derivado de rossark-motion-skill',
+  'Mascot Studio · MIT license · motion engine derived from rossark-motion-skill': 'Mascot Studio · licencia MIT · motor de movimiento derivado de rossark-motion-skill',
   'Security': 'Seguridad', 'License': 'Licencia',
   'Open menu': 'Abrir menú', 'At a glance': 'De un vistazo', 'Style families': 'Familias de estilos', 'Footer': 'Pie de página',
   'Nodi, a vector anchor point with Bézier handles for arms, waves, sketches a curve, morphs and snaps to a grid while its style changes: sticker, ink, low poly, bauhaus and anime': 'Nodi, un punto de ancla vectorial con tiradores Bézier por brazos, saluda, dibuja una curva, se transforma y se ajusta a una cuadrícula mientras cambia de estilo: sticker, tinta, low poly, bauhaus y anime',
@@ -62,7 +62,7 @@ export const es = {
   'A ghost loops the loop, says boo, giggles and vanishes': 'Un fantasma hace un looping, dice bu, se ríe y desaparece',
 };
 export const ca = {
-  'mascot-studio — original SVG mascots that feel alive': 'mascot-studio — mascotes SVG originals que cobren vida',
+  'Mascot Studio — original SVG mascots that feel alive': 'Mascot Studio — mascotes SVG originals que cobren vida',
   'Original SVG mascots in 50 styles: real rigs, clean lines, 60 fps motion, zero dependencies.': 'Mascotes SVG originals en 50 estils: rigs reals, línies netes, moviment a 60 fps i zero dependències.',
   'Behaviour': 'Comportament', 'Gallery': 'Galeria', '50 styles': '50 estils', 'How it works': 'Com funciona', 'Make your own': 'Crea la teva',
   'View on GitHub': 'Veure a GitHub', 'Open source · MIT · zero dependencies': 'Codi obert · MIT · zero dependències',
@@ -98,7 +98,7 @@ export const ca = {
   'The playground shows every mascot with a button per action. Open the': 'El playground mostra cada mascota amb un botó per acció. Obre la',
   'live gallery': 'galeria en directe', 'to watch every mascot in all 50 styles, or export reels as MP4, WebP and GIF.': 'per veure cada mascota en els 50 estils, o exporta reels en MP4, WebP i GIF.',
   'Star on GitHub': 'Dóna-li una estrella a GitHub', 'Contribute': 'Contribueix',
-  'mascot-studio · MIT license · motion engine derived from rossark-motion-skill': 'mascot-studio · llicència MIT · motor de moviment derivat de rossark-motion-skill',
+  'Mascot Studio · MIT license · motion engine derived from rossark-motion-skill': 'Mascot Studio · llicència MIT · motor de moviment derivat de rossark-motion-skill',
   'Security': 'Seguretat', 'License': 'Llicència',
   'Open menu': 'Obrir menú', 'At a glance': 'D’una ullada', 'Style families': 'Famílies d’estils', 'Footer': 'Peu de pàgina',
   'Nodi, a vector anchor point with Bézier handles for arms, waves, sketches a curve, morphs and snaps to a grid while its style changes: sticker, ink, low poly, bauhaus and anime': 'Nodi, un punt d’ancoratge vectorial amb nanses Bézier per braços, saluda, dibuixa una corba, es transforma i s’ajusta a una quadrícula mentre canvia d’estil: sticker, tinta, low poly, bauhaus i anime',
