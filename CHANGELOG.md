@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.5.1
+
 - The website, the gallery, the sharing images and the README write the name as Mascot Studio. The
   repository, the package, the links and the install commands are still `mascot-studio`.
 
