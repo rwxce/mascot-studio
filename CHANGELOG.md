@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 1.5.2
+
+- The website and the gallery open in the first language of the visitor's browser that they have:
+  Catalan, Spanish or English. The language chosen in the menu wins and is remembered, and the
+  addresses with a language (`/ca/`, `/es/`) always stay.
+- The website's links to GitHub open in a new tab.
+
 ## 1.5.1
 
 - The website, the gallery, the sharing images and the README write the name as Mascot Studio. The
