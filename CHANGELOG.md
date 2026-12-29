@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.5.2
+
 - The website and the gallery open in the first language of the visitor's browser that they have:
   Catalan, Spanish or English. The language chosen in the menu wins and is remembered, and the
   addresses with a language (`/ca/`, `/es/`) always stay.
