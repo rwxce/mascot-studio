@@ -22,6 +22,11 @@ describe('site i18n', () => {
       expect(out.length).toBeGreaterThan(html.length * 0.8);
     });
   }
+  it('opens every link to GitHub in a new tab', () => {
+    const links = html.match(/<a [^>]*href="https:\/\/github\.com\/[^>]*>/g)!;
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.filter((a) => !a.includes('target="_blank" rel="noopener"'))).toEqual([]);
+  });
   it('translates every style family', () => {
     const fams = JSON.parse(html.match(/const FAMS = (\[.*\]);/)![1]).map((f: { name: string }) => f.name);
     for (const d of [families.es, families.ca]) expect(fams.filter((n: string) => !(n in d))).toEqual([]);

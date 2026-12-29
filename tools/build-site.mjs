@@ -25,7 +25,7 @@ function langs(loc, hrefOf, mobile) {
     const label = mobile ? NAMES[l] : l.toUpperCase();
     return cur
       ? `<span class="${cls}" aria-current="page" lang="${l}">${label}</span>`
-      : `<a class="${cls}" href="${hrefOf(l)}" hreflang="${l}" lang="${l}" data-gallery-lang="${l}">${label}</a>`;
+      : `<a class="${cls}" href="${hrefOf(l)}" hreflang="${l}" lang="${l}" data-lang="${l}" data-gallery-lang="${l}">${label}</a>`;
   }).join('');
   return mobile
     ? `<div class="mlangs" role="group" aria-label="${ui[loc].lang}"><p class="mlabel" aria-hidden="true">${ui[loc].lang}</p><div class="mpills">${items}</div></div>`
@@ -60,6 +60,7 @@ function galleryHead(loc) {
     `<link rel="canonical" href="${g(loc)}">`,
     ...LOCALES.map((l) => `<link rel="alternate" hreflang="${l}" href="${g(l)}">`),
     `<link rel="alternate" hreflang="x-default" href="${g('en')}">`,
+    `<script src="${up}language-entry.js"></script>`,
     '<meta property="og:type" content="website">',
     `<meta property="og:title" content="${gallery[loc].pageTitle}">`,
     `<meta property="og:description" content="${gallery[loc].description.replace('{n}', '50')}">`,
@@ -86,6 +87,7 @@ for (const loc of LOCALES) {
         `<link rel="canonical" href="${ORIGIN}${path(loc)}">`,
         ...LOCALES.map((l) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${path(l)}">`),
         `<link rel="alternate" hreflang="x-default" href="${ORIGIN}/">`,
+        '<script src="./language-entry.js"></script>',
         '<meta property="og:type" content="website">',
         `<meta property="og:title" content="Mascot Studio">`,
         `<meta property="og:description" content="${ui[loc].og}">`,
@@ -97,7 +99,7 @@ for (const loc of LOCALES) {
     .replace('<!--LANGS-->', langs(loc, (l) => `${loc === 'en' ? '.' : '..'}${path(l)}`, false))
     .replace('<!--LANGS-MOBILE-->', langs(loc, (l) => `${loc === 'en' ? '.' : '..'}${path(l)}`, true));
   header[loc] = html.match(/<header[\s\S]*?<\/header>/)[0];
-  if (loc !== 'en') html = html.replace(/(["'(])\.\/(media|vendor|logo\.svg|favicon-32\.png|apple-touch-icon\.png|smooth-scroll\.js|chrome\.css|menu\.js)/g, '$1../$2');
+  if (loc !== 'en') html = html.replace(/(["'(])\.\/(media|vendor|logo\.svg|favicon-32\.png|apple-touch-icon\.png|smooth-scroll\.js|chrome\.css|menu\.js|language-entry\.js)/g, '$1../$2');
   void base;
   const file = loc === 'en' ? `${out}/index.html` : `${out}/${loc}/index.html`;
   mkdirSync(file.replace(/\/index\.html$/, ''), { recursive: true });
@@ -105,7 +107,7 @@ for (const loc of LOCALES) {
 }
 mkdirSync(`${out}/media`, { recursive: true });
 for (const f of media) cpSync(`docs/media/${f}`, `${out}/media/${f}`);
-for (const f of ['logo.svg', 'favicon-32.png', 'apple-touch-icon.png', 'smooth-scroll.js', 'chrome.css', 'menu.js']) cpSync(`site/${f}`, `${out}/${f}`);
+for (const f of ['logo.svg', 'favicon-32.png', 'apple-touch-icon.png', 'smooth-scroll.js', 'chrome.css', 'menu.js', 'language-entry.js']) cpSync(`site/${f}`, `${out}/${f}`);
 cpSync('site/vendor', `${out}/vendor`, { recursive: true });
 cpSync('site/og', `${out}/og`, { recursive: true });
 for (const loc of LOCALES) {
