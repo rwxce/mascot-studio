@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.5.3
+
+- A link with `?lang=en` opens the English website also for a browser in Catalan or Spanish (`ca` and `es`
+  work the same way).
+- Opening the right-button menu on a language link, to copy its address, no longer changes the saved language.
+
 ## 1.5.2
 
 - The website and the gallery open in the first language of the visitor's browser that they have:

@@ -120,9 +120,12 @@ function close() {
   history.replaceState(null, '', `?mascot=${current.name}`);
   syncLangLinks();
 }
-// The header's language links go to the same view in the other language.
+// The header's language links go to the same view in the other language. `lang` stays behind: it names the
+// page being read, and a copy of the other language's link would open this one again.
 function syncLangLinks() {
-  document.querySelectorAll<HTMLAnchorElement>('a[data-gallery-lang]').forEach((a) => { a.search = location.search; });
+  const view = new URLSearchParams(location.search);
+  view.delete('lang');
+  document.querySelectorAll<HTMLAnchorElement>('a[data-gallery-lang]').forEach((a) => { a.search = view.toString(); });
 }
 document.getElementById('f-close')!.onclick = close;
 document.getElementById('focus')!.addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
